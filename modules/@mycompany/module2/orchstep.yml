@@ -1,0 +1,14 @@
+name: module2
+desc: "Adder module (monorepo example)"
+tasks:
+  add:
+    desc: "Add two numbers"
+    steps:
+      - name: compute
+        func: shell
+        do: "echo $(( {{ vars.a }} + {{ vars.b }} ))"
+        outputs:
+          sum: "{{ result.output }}"
+  main:
+    steps:
+      - task: add

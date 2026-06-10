@@ -1,0 +1,16 @@
+name: module1
+desc: "Greeter module (monorepo example)"
+defaults:
+  greeting: "Hello"
+tasks:
+  greet:
+    desc: "Greet someone"
+    steps:
+      - name: say
+        func: shell
+        do: "echo '{{ vars.greeting }}, {{ vars.name | default \"World\" }}! (module1 v1.0.0)'"
+        outputs:
+          message: "{{ result.output }}"
+  main:
+    steps:
+      - task: greet

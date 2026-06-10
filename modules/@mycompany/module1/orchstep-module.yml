@@ -1,0 +1,28 @@
+metadata:
+  name: module1
+  version: "1.0.0"
+  description: "Greeter module (monorepo example)"
+  author: "mycompany"
+  tags: ["example", "greeting"]
+permissions:
+  shell: true
+config:
+  schema:
+    properties:
+      greeting:
+        type: string
+        required: false
+        default: "Hello"
+        desc: "Greeting prefix"
+exports:
+  greet:
+    desc: "Greet someone by name"
+    params:
+      - name: name
+        type: string
+        required: false
+        default: "World"
+    returns:
+      type: object
+      properties:
+        message: { type: string }

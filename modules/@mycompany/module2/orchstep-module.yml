@@ -1,0 +1,25 @@
+metadata:
+  name: module2
+  version: "1.0.0"
+  description: "Adder module (monorepo example)"
+  author: "mycompany"
+  tags: ["example", "math"]
+permissions:
+  shell: true
+config:
+  schema:
+    properties: {}
+exports:
+  add:
+    desc: "Add two numbers"
+    params:
+      - name: a
+        type: string
+        required: true
+      - name: b
+        type: string
+        required: true
+    returns:
+      type: object
+      properties:
+        sum: { type: string }

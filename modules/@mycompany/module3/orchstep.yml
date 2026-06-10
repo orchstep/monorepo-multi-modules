@@ -1,0 +1,14 @@
+name: module3
+desc: "Uppercase formatter module (monorepo example)"
+tasks:
+  upper:
+    desc: "Uppercase a string"
+    steps:
+      - name: format
+        func: shell
+        do: "echo '{{ vars.text }}' | tr '[:lower:]' '[:upper:]'"
+        outputs:
+          result: "{{ result.output }}"
+  main:
+    steps:
+      - task: upper

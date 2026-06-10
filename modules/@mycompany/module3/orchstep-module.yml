@@ -1,0 +1,22 @@
+metadata:
+  name: module3
+  version: "1.0.0"
+  description: "Uppercase formatter module (monorepo example)"
+  author: "mycompany"
+  tags: ["example", "string"]
+permissions:
+  shell: true
+config:
+  schema:
+    properties: {}
+exports:
+  upper:
+    desc: "Uppercase a string"
+    params:
+      - name: text
+        type: string
+        required: true
+    returns:
+      type: object
+      properties:
+        result: { type: string }
